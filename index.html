@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Outlet Shop – Join the list</title>
+  <style>
+    body { font-family: sans-serif; background: #fdf6f0; display: flex;
+           justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: white; border-radius: 16px; padding: 2rem; max-width: 360px;
+            width: 100%; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+    p { color: #888; font-size: .9rem; margin: 0 0 1.5rem; }
+    label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
+    input { width: 100%; padding: .7rem; border: 1px solid #ddd;
+            border-radius: 8px; font-size: 1rem; box-sizing: border-box; margin-bottom: 1rem; }
+    button { width: 100%; background: #b03a2e; color: white; border: none;
+             padding: .8rem; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    .note { text-align: center; font-size: .75rem; color: #aaa; margin-top: .75rem; }
+    .success { color: green; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <p style="font-size:.7rem;letter-spacing:.1em;color:#b03a2e;text-transform:uppercase">Welcome in</p>
+  <h1>Join the list</h1>
+  <p>Drop your number and we'll text you about new arrivals &amp; offers.</p>
+
+  <label>Name</label>
+  <input id="name" type="text" placeholder="Your name" />
+
+  <label>Phone number</label>
+  <input id="phone" type="tel" placeholder="+1 555 123 4567" />
+
+  <button onclick="submit()">Submit</button>
+  <p class="success" id="ok">✓ You're on the list!</p>
+  <p class="note">We only use your number to send shop updates.</p>
+</div>
+
+<script>
+async function submit() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  if (!name || !phone) { alert('Please fill in both fields.'); return; }
+
+  await fetch('https://script.google.com/macros/s/AKfycbyFe8EdkuBc9in7o82VvHFixZV-uXFq5x4sHzhxdU2cgl76tbmn7B-YFbnkz8uF_d5X/exec', {
+    method: 'POST',
+    body: JSON.stringify({ name, phone })
+  });
+
+  document.getElementById('ok').style.display = 'block';
+}
+</script>
+</body>
+</html>
